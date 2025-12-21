@@ -51,7 +51,7 @@ const Home = () => {
     dots: true,
     infinite: true,
     speed: 500,
-    slidesToShow: 4,
+    slidesToShow: isMobile ? 1 : 4,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 3000,
@@ -59,7 +59,7 @@ const Home = () => {
     adaptiveHeight: true,
     swipeToSlide: true,
     touchThreshold: 15,
-    arrows: false,
+    arrows: !isMobile,
     responsive: [
       {
         breakpoint: 1280,
@@ -75,22 +75,6 @@ const Home = () => {
           slidesToScroll: 1,
         },
       },
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          arrows: false,
-        },
-      },
-      {
-        breakpoint: 520,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          arrows: false,
-        },
-      },
     ],
   };
 
@@ -98,7 +82,7 @@ const Home = () => {
     dots: true,
     infinite: true,
     speed: 600,
-    slidesToShow: 3,
+    slidesToShow: isMobile ? 1 : 3,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 4000,
@@ -108,7 +92,7 @@ const Home = () => {
     adaptiveHeight: true,
     swipeToSlide: true,
     touchThreshold: 15,
-    arrows: true,
+    arrows: !isMobile,
     responsive: [
       {
         breakpoint: 1280,
@@ -122,22 +106,6 @@ const Home = () => {
         settings: {
           slidesToShow: 2,
           slidesToScroll: 1,
-        },
-      },
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          arrows: false,
-        },
-      },
-      {
-        breakpoint: 520,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          arrows: false,
         },
       },
     ],
