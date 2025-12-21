@@ -18,6 +18,7 @@ const Contact = () => {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -26,12 +27,24 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Handle form submission here
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
+    setIsSubmitting(true);
+
+    try {
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbxfvsQvBVfxDYBKjq7ldKJbyNrpGafx44LgThzkB1zKm9HsJgEhcr20iuIIYZTEGRkk/exec",
+        {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
+
+      setSubmitted(true);
       setFormData({
         name: "",
         email: "",
@@ -39,7 +52,16 @@ const Contact = () => {
         subject: "",
         message: "",
       });
-    }, 3000);
+
+      setTimeout(() => {
+        setSubmitted(false);
+      }, 5000);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      alert("There was an error sending your message. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -240,8 +262,10 @@ const Contact = () => {
                   className="btn btn-primary btn-large"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
+                  disabled={isSubmitting}
+                  style={{ opacity: isSubmitting ? 0.7 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
                 >
-                  Send Message <FaPaperPlane />
+                  {isSubmitting ? "Sending..." : "Send Message"} {!isSubmitting && <FaPaperPlane />}
                 </motion.button>
               </form>
             </div>
